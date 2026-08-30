@@ -27,15 +27,44 @@ Compartir las prácticas de ingeniería de software aplicadas de forma consisten
 
 ```
 ├── docs/
-│   ├── uml-bpmn.md
-│   ├── cmmi-dev2.md
-│   ├── scrum-agil.md
-│   ├── control-de-versiones.md
-│   ├── ci-cd.md
-│   └── calidad-y-code-review.md
+│   ├── uml-bpmn.md                 # Modelado UML y BPMN
+│   ├── cmmi-dev2.md                # Procesos y artefactos CMMI Dev 2
+│   ├── scrum-agil.md               # Scrum en la operación diaria
+│   ├── control-de-versiones.md     # Git/GitHub/SVN y convenciones
+│   ├── ci-cd.md                    # Jenkins y quality gates
+│   ├── calidad-y-code-review.md    # Pruebas y revisión de cambios
+│   └── ARCHITECTURE.md             # Cómo se componen las prácticas
+├── Jenkinsfile                     # Pipeline declarativo de referencia (Java/Spring)
+├── ejemplos/github-actions/
+│   ├── ci-java.yaml                # Plantilla de CI en GitHub Actions
+│   └── cd-aks.yaml                 # Plantilla de despliegue a AKS
+├── git-hooks/
+│   ├── pre-commit                  # Gancho: espacios finales + escaneo de secretos
+│   └── instalar.sh                 # Instala los ganchos en .git/hooks
+├── .editorconfig                   # Convenciones de estilo compartidas
 ├── README.md
 ├── LICENSE
 ├── SECURITY.md
 ├── CONTRIBUTING.md
 └── .gitignore
 ```
+
+## Cómo usar
+
+1. **Ganchos de git** (en cualquier proyecto del equipo):
+
+   ```bash
+   ./git-hooks/instalar.sh
+   ```
+
+2. **CI** en GitHub Actions: copia `ejemplos/github-actions/ci-java.yaml`
+   a `.github/workflows/ci.yml` del proyecto.
+
+3. **Pipeline en Jenkins**: utiliza `Jenkinsfile` como base declarativa;
+   ajusta las herramientas (JDK/Maven) y las credenciales del entorno.
+
+4. **Despliegue a AKS**: `ejemplos/github-actions/cd-aks.yaml` con
+   Workload Identity o service principal como secreto en el repositorio.
+
+Los detalles de procesos y estándares están en `docs/` y en
+`docs/ARCHITECTURE.md`.

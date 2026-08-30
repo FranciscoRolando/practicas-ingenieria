@@ -1,0 +1,21 @@
+# EditorConfig: convenciones de estilo comunes de los proyectos del equipo.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+
+[*.{java,js,ts,xml,yml,yaml,json}]
+indent_size = 2
+
+[*.java]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[{*.md,*.txt}]
+trim_trailing_whitespace = false

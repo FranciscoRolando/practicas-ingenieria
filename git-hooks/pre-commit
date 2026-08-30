@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Gancho pre-commit (git hooks) del equipo: evita espacios en blanco al
+# final de línea y secretos que cuelen al repositorio.
+#
+# Instalación: ./git-hooks/instalar.sh
+set -euo pipefail
+
+echo "→ pre-commit: revisando el área de trabajo..."
+
+# 1. Espacios al final de línea en los archivos por enviarse.
+if git diff --cached --check | grep . >/dev/null 2>&1; then
+  echo "✗ Hay espacios al final de línea (o líneas sin salto final):" >&2
+  git diff --cached --check >&2
+  exit 1
+fi
+
+# 2. Escaneo rápido de secretos en lo que se agrega (patrones comunes).
+PATRONES=(
+  'AKIA[0-9A-Z]{16}'                    # AWS access key
+  'ghp_[A-Za-z0-9]{36}'                 # GitHub PAT
+  'xox[baprs]-'                         # Slack tokens
+)
+
+for archivo in $(git diff --cached --name-only); do
+  # Omitimos binarios y archivos que por diseño son llaves.
+  case "$archivo" in
+    *.key|*.pem|*.pfx|*.p12) continue ;;
+  esac
+  for patron in "${PATRONES[@]}"; do
+    if grep -En "$patron" "$archivo" 2>/dev/null; then
+      echo "✗ Posible secreto en '$archivo': $patron" >&2
+      echo "  Refactoriza para usar variables de entorno o el vault central." >&2
+      exit 1
+    fi
+  done
+done
+
+echo "✓ pre-commit limpio."
